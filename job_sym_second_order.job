@@ -1,0 +1,31 @@
+#!/bin/bash  -l
+#SBATCH --gres=gpu:h200-1g.35gb:1
+
+cd $SLURM_SUBMIT_DIR
+
+/bin/hostname
+
+conda activate gcfexplainer
+
+
+export DATASET=BA_2Motifs
+python runner.py --dataset BA_2Motifs
+
+export DATASET=MUTAG
+python runner.py --dataset MUTAG
+
+export DATASET=NCI1
+python runner.py --dataset NCI1
+
+export DATASET=PROTEINS
+python runner.py --dataset PROTEINS
+
+export DATASET=AIDS
+python runner.py --dataset AIDS
+
+
+
+
+
+
+
